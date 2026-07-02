@@ -1,0 +1,21 @@
+{
+	"packageDirectories": [
+		{ "path": "force-app", "default": true },
+		{ "path": "extra-tests" }
+	],
+	"namespace": "acme",
+	"sourceApiVersion": "60.0",
+	"replacements": [
+		{
+			"glob": "**/classes/*.cls",
+			"stringToReplace": "@@BUILD_LABEL@@",
+			"replaceWithFile": "config/build-label.txt"
+		},
+		{
+			"glob": "**/classes/*.cls",
+			"stringToReplace": "@@API_TOKEN@@",
+			"replaceWithEnv": "AER_API_TOKEN",
+			"allowUnsetEnvVariable": true
+		}
+	]
+}
