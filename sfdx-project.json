@@ -1,6 +1,13 @@
 {
 	"packageDirectories": [
-		{ "path": "force-app", "default": true },
+		{
+			"path": "force-app",
+			"default": true,
+			"unpackagedMetadata": { "path": "unpackaged" },
+			"apexTestAccess": {
+				"permissionSets": ["Widget_Admin"]
+			}
+		},
 		{ "path": "extra-tests" }
 	],
 	"namespace": "acme",

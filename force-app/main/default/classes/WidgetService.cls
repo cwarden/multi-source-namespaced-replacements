@@ -18,4 +18,17 @@ public with sharing class WidgetService {
 		insert w;
 		return w;
 	}
+
+	// Guarded by the ManageWidgets custom permission, which is granted by the
+	// Widget_Admin permission set. Both live in the unpackagedMetadata directory
+	// (`unpackaged`), and apexTestAccess assigns Widget_Admin to the test user so
+	// this succeeds under test.
+	public static void deleteWidget(Id widgetId) {
+		if (!FeatureManagement.checkPermission('ManageWidgets')) {
+			throw new WidgetException('Missing ManageWidgets permission');
+		}
+		delete [SELECT Id FROM Widget__c WHERE Id = :widgetId];
+	}
+
+	public class WidgetException extends Exception {}
 }
